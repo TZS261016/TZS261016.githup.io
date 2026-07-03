@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工程力学AI问答助手</title>
+<style>
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Microsoft YaHei;
+}
+body{
+  background:#f3f6fa;
+  padding:20px;
+}
+.wrap{
+  max-width:900px;
+  margin:0 auto;
+  background:#fff;
+  border-radius:18px;
+  box-shadow:0 6px 24px rgba(0,0,0,0.08);
+  overflow:hidden;
+}
+.header{
+  background:#20385b;
+  color:#fff;
+  padding:22px 26px;
+}
+.header h1{
+  font-size:22px;
+  margin-bottom:4px;
+}
+.tags{
+  display:flex;
+  gap:8px;
+  padding:14px 24px;
+  background:#2d4870;
+  flex-wrap:wrap;
+}
+.tag{
+  color:#fff;
+  padding:6px 12px;
+  border-radius:8px;
+  font-size:14px;
+  cursor:pointer;
+  opacity:0.85;
+}
+.tag:hover{
+  opacity:1;
+}
+.chatbox{
+  height:500px;
+  padding:24px;
+  overflow-y:auto;
+}
+.msg{
+  margin:14px 0;
+  max-width:78%;
+  line-height:1.7;
+}
+.user{
+  margin-left:auto;
+  background:#285799;
+  color:#fff;
+  padding:12px 16px;
+  border-radius:16px 16px 0 16px;
+}
+.robot{
+  margin-right:auto;
+  background:#edf1f7;
+  color:#222;
+  padding:12px 16px;
+  border-radius:16px 16px 16px 0;
+}
+.input-area{
+  display:flex;
+  gap:10px;
+  padding:20px 24px;
+  border-top:1px solid #eee;
+}
+#ipt{
+  flex:1;
+  padding:14px;
+  border:1px solid #ddd;
+  border-radius:10px;
+  font-size:15px;
+  outline:none;
+}
+#send{
+  padding:0 24px;
+  background:#20385b;
+  color:#fff;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+}
+.footer{
+  padding:12px 24px;
+  font-size:13px;
+  color:#777;
+  border-top:1px solid #eee;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <h1>工程力学AI问答助手</h1>
+    <p>大语言模型AI应用课程作业</p>
+  </div>
+  <div class="tags">
+    <div class="tag" data-q="力矩定义与计算公式">力矩</div>
+    <div class="tag" data-q="力偶的性质">力偶</div>
+    <div class="tag" data-q="平面力系平衡方程">平衡方程</div>
+    <div class="tag" data-q="支座约束力分析">支座约束力</div>
+    <div class="tag" data-q="剪力弯矩图">剪力弯矩</div>
+  </div>
+  <div class="chatbox" id="chat">
+    <div class="robot">你好，工程力学AI助教，请问你要咨询哪个知识点？</div>
+  </div>
+  <div class="input-area">
+    <input id="ipt" placeholder="输入你的力学问题...">
+    <button id="send">发送</button>
+  </div>
+  <div class="footer">静态前端演示页面</div>
+</div>
+
+<script>
+const chat = document.getElementById('chat');
+const ipt = document.getElementById('ipt');
+const send = document.getElementById('send');
+
+function addMsg(text, isUser) {
+  let div = document.createElement('div');
+  div.className = isUser ? 'msg user' : 'msg robot';
+  div.innerText = text;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function aiReply(q) {
+  if(q.includes('力矩')) return '力矩M = F×力臂；力臂是矩心到力作用线的垂直距离，逆时针为正。';
+  if(q.includes('力偶')) return '力偶由一对大小相等、方向相反、不共线的平行力组成，力偶只能与力偶平衡。';
+  if(q.includes('平衡方程')) return '平面任意力系平衡方程：∑Fx=0，∑Fy=0，∑M₀=0。';
+  if(q.includes('支座')) return '可动铰支座：竖向约束；固定铰支座：水平+竖向；固定端：水平、竖向+弯矩约束。';
+  if(q.includes('剪力')) return '剪力为截面切向内力；无分布荷载段，剪力图为水平直线。';
+  return '当前为演示版，接入大模型接口后可完整答疑。';
+}
+
+function sendChat(){
+  let txt = ipt.value.trim();
+  if(!txt) return;
+  addMsg(txt,true);
+  ipt.value = '';
+  setTimeout(()=>{
+    addMsg(aiReply(txt),false);
+  },600);
+}
+
+send.onclick = sendChat;
+ipt.onkeydown = e=>{
+  if(e.key === 'Enter') sendChat();
+}
+
+document.querySelectorAll('.tag').forEach(item=>{
+  item.onclick = ()=>{
+    ipt.value = item.dataset.q;
+    sendChat();
+  }
+})
+</script>
+</body>
+</html>
